@@ -1,0 +1,87 @@
+{
+  "version": "13.9.1",
+  "fetchTime": "2026-12-24T10:17:16.232Z",
+  "config": "mobile",
+  "scores": {
+    "performance": null,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 66
+  },
+  "metrics": {
+    "first-contentful-paint": 1180.0639999999999,
+    "largest-contentful-paint": 2080.064,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 16133,
+    "speed-index": null
+  },
+  "issues": [
+    {
+      "id": "total-blocking-time",
+      "score": 0,
+      "display": "16,130 ms"
+    },
+    {
+      "id": "max-potential-fid",
+      "score": 0,
+      "display": "10,000 ms"
+    },
+    {
+      "id": "interactive",
+      "score": 0.03,
+      "display": "18.5 s"
+    },
+    {
+      "id": "mainthread-work-breakdown",
+      "score": 0,
+      "display": "35.0 s"
+    },
+    {
+      "id": "bootup-time",
+      "score": 0,
+      "display": "1.5 s"
+    },
+    {
+      "id": "color-contrast",
+      "score": 0,
+      "display": ""
+    },
+    {
+      "id": "unused-javascript",
+      "score": 0.5,
+      "display": "Est savings of 124 KiB"
+    },
+    {
+      "id": "is-crawlable",
+      "score": 0,
+      "display": ""
+    },
+    {
+      "id": "document-latency-insight",
+      "score": 0.5,
+      "display": "Est savings of 10 KiB"
+    },
+    {
+      "id": "image-delivery-insight",
+      "score": 0,
+      "display": "Est savings of 81 KiB"
+    },
+    {
+      "id": "lcp-breakdown-insight",
+      "score": 0,
+      "display": ""
+    },
+    {
+      "id": "network-dependency-tree-insight",
+      "score": 0,
+      "display": ""
+    },
+    {
+      "id": "render-blocking-insight",
+      "score": 0,
+      "display": "Est savings of 250 ms"
+    }
+  ],
+  "warnings": [],
+  "runtimeError": null
+}

@@ -1,0 +1,67 @@
+name: Validate and deploy demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout (no persisted credentials)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --no-fund --ignore-scripts
+      - name: Audit production and build dependencies
+        run: npm audit --audit-level=high
+      - name: Unit tests
+        run: npm test
+      - name: Build static site
+        run: npm run build
+      - name: Install browser engines from the locked Playwright CLI
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Exercise the built demo with Playwright
+        run: npm run test:e2e
+      - name: Validate artifact boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          if find dist -type l -print -quit | grep -q .; then echo 'Archive cannot contain symlinks'; exit 1; fi
+          if find dist -type f \( -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' \) -print -quit | grep -q .; then echo 'Unexpected sensitive artifact'; exit 1; fi
+      - name: Upload the checked dist only
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 1
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish reviewed artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

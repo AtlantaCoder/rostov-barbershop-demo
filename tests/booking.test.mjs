@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {slots,dayMsk,services,masters} from '../src/booking.ts';
+const now=Date.parse('2026-12-24T08:00:00Z');
+test('Moscow local day and 21-day bounds',()=>{assert.equal(dayMsk(Date.parse('2026-12-24T22:00:00Z')),'2026-12-25');assert.equal(slots('2027-01-15','cut','kirill',now).length,0)});
+test('all offered slots are real future MSK slots inside schedule',()=>{for(const s of services)for(const m of masters){const v=slots('2026-12-24',s.id,m.id,now);assert.ok(v.length);for(const t of v){const [h,min]=t.split(':').map(Number);assert.ok(h*60+min+s.duration<=1200);assert.ok(Date.parse('2026-12-24T'+t+':00+03:00')>now+1800000)}}});
+test('bad dates / identifiers rejected; no stale late slots',()=>{for(const d of ['','not-a-date','2026-02-31','2026-12-20'])assert.deepEqual(slots(d,'cut','lev',now),[]);assert.deepEqual(slots('2026-12-25','invalid','lev',now),[]);assert.deepEqual(slots('2026-12-25','cut','no',now),[]);assert.deepEqual(slots('2026-12-24','ritual','mark',Date.parse('2026-12-24T17:30:00Z')),[])});
