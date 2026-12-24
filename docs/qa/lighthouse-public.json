@@ -1,0 +1,30 @@
+{
+  "site": "rostov-barbershop-demo",
+  "url": "https://atlantacoder.github.io/rostov-barbershop-demo/",
+  "version": "13.9.1",
+  "fetchTime": "2026-12-24T10:31:02.670Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "scores": {
+    "performance": 78,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+  },
+  "metrics": {
+    "largest-contentful-paint": 1410.306,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 1068.5,
+    "first-contentful-paint": 996.306,
+    "speed-index": 1516.34467314741
+  },
+  "runtimeError": null,
+  "run": "https://github.com/AtlantaCoder/rostov-tire-service-demo/actions/runs/51566055461",
+  "artifactId": 17759364386,
+  "artifactDigest": "sha256:fd3bb355096ba3e96f7b7e56ae01ae995c6bc50ec06b2245e1c45ad2a9e51332",
+  "artifactURL": "https://github.com/AtlantaCoder/rostov-tire-service-demo/actions/runs/51566055461/artifacts/17759364386",
+  "deployedCommit": "6a8da8722ee9ba6c1db7769cd4632ae1674559f4",
+  "seoFailedAudits": [
+    "is-crawlable"
+  ]
+}

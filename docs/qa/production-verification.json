@@ -1,0 +1,47 @@
+{
+  "site": "https://atlantacoder.github.io/rostov-barbershop-demo/",
+  "deployedCommit": "6a8da8722ee9ba6c1db7769cd4632ae1674559f4",
+  "pagesWorkflow": "https://github.com/AtlantaCoder/rostov-barbershop-demo/actions/runs/51565085136",
+  "projectE2E": [
+    "Running 9 tests using 1 worker",
+    "  9 passed (15.7s)"
+  ],
+  "comparison": "Каждый проверенный HTTP-ответ совпал с локальной сборкой указанного коммита, включая корень и повторное получение страницы.",
+  "httpResponsesChecked": 16,
+  "checkedPaths": [
+    "/",
+    "reload",
+    "assets/chair.glb",
+    "assets/chair.webp",
+    "assets/north-32351040.webp",
+    "assets/north-4625641.webp",
+    "assets/north-7447132.webp",
+    "assets/rostov-map.svg",
+    "build/chair-engine-roXfTIl6.js",
+    "build/index-BIJeOIZ9.css",
+    "build/index-Btwak64x.js",
+    "build/scene-Dt0Z9jHA.js",
+    "favicon.svg",
+    "index.html",
+    "robots.txt",
+    "sitemap.xml"
+  ],
+  "reloadInChrome": {
+    "version": "161.0.8219.4",
+    "firstHttp": 200,
+    "reloadHttp": 200,
+    "sameHeading": true,
+    "pageErrors": 0,
+    "failedResources": 0,
+    "externalRequests": 0
+  },
+  "httpHeadersFromRoot": {
+    "Content-Security-Policy": null,
+    "X-Frame-Options": null,
+    "X-Content-Type-Options": null,
+    "Strict-Transport-Security": "max-age=31556952",
+    "Referrer-Policy": null,
+    "Permissions-Policy": null,
+    "Cross-Origin-Opener-Policy": null
+  }
+}
